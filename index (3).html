@@ -1,0 +1,1842 @@
+<style>
+ .announcement-modal .modal-dialog {
+        max-width: 860px;
+        margin: 1.75rem auto;
+    }
+    .announcement-modal .modal-content {
+        border-radius: 16px;
+        border: none;
+        overflow: hidden;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+        background: #0f172a;
+    }
+    .announcement-modal .modal-body {
+        padding: 0;
+        position: relative;
+        background: #0a0f1d;
+    }
+
+    /* Carousel Container */
+    .announcement-carousel {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        border-radius: 16px;
+    }
+    .announcement-carousel .carousel-inner {
+        position: relative;
+        width: 100%;
+    }
+    .announcement-carousel .carousel-item {
+        background: #000;
+        text-align: center;
+        transition: transform 0.5s ease-in-out;
+    }
+    .announcement-slide-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 380px;
+        max-height: 80vh;
+        background: #0a0f1d;
+    }
+    .announcement-slide-link {
+        display: block;
+        width: 100%;
+        height: 100%;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .announcement-image {
+        width: 100%;
+        max-height: 80vh;
+        object-fit: contain;
+        display: block;
+        margin: 0 auto;
+        background-color: #050811;
+    }
+
+    /* Top Left Close Button (Image 2) */
+    .announcement-modal .btn-close-custom {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        width: 36px;
+        height: 36px;
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 50%;
+        color: #fff;
+        font-size: 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        z-index: 30;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+    .announcement-modal .btn-close-custom:hover {
+        background: rgba(15, 23, 42, 0.95);
+        border-color: rgba(255, 255, 255, 0.6);
+        color: #fff;
+        transform: scale(1.08);
+    }
+    [dir="ltr"] .announcement-modal .btn-close-custom {
+        left: auto;
+        right: 14px;
+    }
+
+    /* Top Right Pause / Slide Counter Badge (Image 2: ❚❚ 1 / 2) */
+    .announcement-counter-badge {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: #ffffff;
+        padding: 5px 14px;
+        border-radius: 30px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        z-index: 25;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        direction: ltr !important;
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.22s ease;
+    }
+    .announcement-counter-badge:hover {
+        background: rgba(15, 23, 42, 0.9);
+        border-color: rgba(255, 255, 255, 0.55);
+        transform: scale(1.04);
+    }
+    .announcement-counter-badge i {
+        font-size: 0.85rem;
+        color: #ffffff;
+    }
+    [dir="ltr"] .announcement-counter-badge {
+        right: auto;
+        left: 14px;
+    }
+
+    /* Navigation Buttons (Left & Right Chevrons matching Image 2) */
+    .announcement-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        background: rgba(15, 23, 42, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1.5px solid rgba(255, 255, 255, 0.25);
+        border-radius: 50%;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        z-index: 25;
+        text-decoration: none;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .announcement-nav-btn:hover {
+        background: rgba(15, 23, 42, 0.95);
+        border-color: rgba(255, 255, 255, 0.65);
+        color: #ffffff;
+        transform: translateY(-50%) scale(1.1);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+    }
+    .announcement-nav-btn.prev-btn,
+    .announcement-nav-btn.nav-btn-left {
+        left: 16px;
+        right: auto;
+    }
+    .announcement-nav-btn.next-btn,
+    .announcement-nav-btn.nav-btn-right {
+        right: 16px;
+        left: auto;
+    }
+    .announcement-nav-btn i {
+        font-size: 1.35rem;
+        line-height: 1;
+    }
+
+    /* Left Glassmorphic Action Pill Button (Image 2) */
+    .announcement-bottom-actions {
+        position: absolute;
+        bottom: 22px;
+        left: 24px;
+        z-index: 22;
+        pointer-events: auto;
+    }
+    .announcement-cta-btn {
+        background: rgba(15, 23, 42, 0.68);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1.5px solid rgba(255, 255, 255, 0.45);
+        border-radius: 50px;
+        padding: 8px 20px;
+        color: #ffffff !important;
+        font-weight: 700;
+        font-size: 0.84rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        white-space: nowrap;
+        max-width: 100%;
+        line-height: 1.3;
+    }
+    .announcement-cta-btn:hover {
+        background: rgba(30, 58, 138, 0.88);
+        border-color: rgba(255, 255, 255, 0.85);
+        color: #ffffff !important;
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 10px 25px rgba(37, 99, 235, 0.45);
+    }
+    .announcement-cta-btn:active {
+        transform: translateY(0) scale(0.98);
+    }
+    .announcement-cta-btn i {
+        font-size: 0.95rem;
+        transition: transform 0.25s ease;
+    }
+    .announcement-cta-btn:hover i {
+        transform: translate(-2px, -2px);
+    }
+    [dir="ltr"] .announcement-cta-btn:hover i {
+        transform: translate(2px, -2px);
+    }
+
+    /* Center Indicators (Dots / Pills) matching Image 2 */
+    .announcement-indicators {
+        position: absolute;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        z-index: 25;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        pointer-events: auto;
+    }
+    .announcement-indicators button {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.55);
+        border: none;
+        padding: 0;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    .announcement-indicators button.active {
+        width: 22px;
+        height: 10px;
+        border-radius: 10px;
+        background: #3b82f6;
+        border: 1.5px solid #ffffff;
+        box-shadow: 0 0 10px rgba(59, 130, 246, 0.7);
+    }
+
+    /* Floating Re-open Trigger */
+    .announcement-float-trigger {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 999;
+        background: #234f97;
+        color: #fff;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        border-radius: 50px;
+        padding: 9px 18px;
+        box-shadow: 0 8px 25px rgba(35, 79, 151, 0.45);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.88rem;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .announcement-float-trigger:hover {
+        transform: translateY(-3px) scale(1.03);
+        background: #1b3d75;
+        color: #fff;
+        border-color: #ffffff;
+        box-shadow: 0 12px 30px rgba(35, 79, 151, 0.65);
+    }
+    .announcement-float-trigger i {
+        font-size: 1.1rem;
+        color: #ffffff;
+    }
+    .announcement-float-badge {
+        background: #ffffff;
+        color: #234f97;
+        border-radius: 20px;
+        padding: 2px 8px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+    [dir="rtl"] .announcement-float-trigger {
+        right: auto;
+        left: 24px;
+    }
+
+    /* Mobile Responsive Overrides */
+    @media (max-width: 768px) {
+        .announcement-modal .modal-dialog {
+            max-width: 95%;
+            margin: 0.75rem auto;
+        }
+        .announcement-slide-wrapper {
+            min-height: 250px;
+        }
+        .announcement-nav-btn {
+            width: 36px;
+            height: 36px;
+            top: 42%;
+        }
+        .announcement-nav-btn.prev-btn,
+        .announcement-nav-btn.nav-btn-left { left: 8px; right: auto; }
+        .announcement-nav-btn.next-btn,
+        .announcement-nav-btn.nav-btn-right { right: 8px; left: auto; }
+        .announcement-nav-btn i { font-size: 1.05rem; }
+        .announcement-counter-badge {
+            top: 10px;
+            right: 10px;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+        }
+        .announcement-modal .btn-close-custom {
+            top: 10px;
+            left: 10px;
+            width: 32px;
+            height: 32px;
+            font-size: 1.1rem;
+        }
+        [dir="ltr"] .announcement-modal .btn-close-custom { left: auto; right: 10px; }
+        [dir="ltr"] .announcement-counter-badge { right: auto; left: 10px; }
+
+        /* Mobile Bottom Button Responsive */
+        .announcement-bottom-actions {
+            bottom: 34px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: auto;
+            max-width: 90%;
+            display: flex;
+            justify-content: center;
+        }
+        .announcement-cta-btn {
+            width: auto;
+            max-width: 100%;
+            justify-content: center;
+            padding: 7px 18px;
+            font-size: 0.81rem;
+            gap: 6px;
+        }
+        .announcement-indicators {
+            bottom: 12px;
+            gap: 6px;
+        }
+        .announcement-indicators button {
+            width: 7px;
+            height: 7px;
+        }
+        .announcement-indicators button.active {
+            width: 18px;
+            height: 8px;
+        }
+
+        .announcement-float-trigger {
+            bottom: 16px;
+            right: 16px;
+            padding: 8px 14px;
+            font-size: 0.8rem;
+        }
+        [dir="rtl"] .announcement-float-trigger { right: auto; left: 16px; }
+    }
+
+    @media (max-width: 480px) {
+        .announcement-slide-wrapper {
+            min-height: 220px;
+        }
+        .announcement-bottom-actions {
+            bottom: 30px;
+        }
+        .announcement-cta-btn {
+            padding: 6px 14px;
+            font-size: 0.76rem;
+        }
+        .announcement-nav-btn {
+            width: 30px;
+            height: 30px;
+            top: 38%;
+        }
+        .announcement-nav-btn i {
+            font-size: 0.95rem;
+        }
+    }
+</style>
+<div aria-hidden="true" class="modal fade announcement-modal" id="announcementModal" tabindex="-1">
+ <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-content">
+   <div class="modal-body">
+    <!-- Close Button (Image 2: Top Left) -->
+    <button aria-label="Close" class="btn-close-custom" data-bs-dismiss="modal" type="button">
+     <i class="bi bi-x">
+     </i>
+    </button>
+    <!-- Top Right Pause / Slide Counter Badge (Image 2: ❚❚ 1 / 2) -->
+    <div class="announcement-counter-badge" dir="ltr" id="announcementPausePlayBtn" title="إيقاف / تشغيل مؤقت">
+     <i class="bi bi-pause-fill" id="announcementPauseIcon">
+     </i>
+     <span dir="ltr">
+      <span id="announcementCurrentSlide">
+       1
+      </span>
+      /
+      <span>
+       6
+      </span>
+     </span>
+    </div>
+    <!-- Carousel Slideshow (up to 6 slides) -->
+    <div class="carousel slide announcement-carousel" data-bs-interval="6000" data-bs-pause="hover" data-bs-ride="carousel" id="announcementCarousel">
+     <div class="carousel-inner">
+      <div class="carousel-item active">
+       <div class="announcement-slide-wrapper">
+        <a class="announcement-slide-link" href="https://www.instagram.com/p/CmUv48DLvxd/?fqnt=MXdmMzgzangyOG1lbQ==" target="_blank" title="email academique">
+         <img alt="email academique" class="announcement-image" src="https://i.postimg.cc/LsSWgqMq/18ae97aa4c76724a195a344c0dcf2a0c.jpg"/>
+        </a>
+        <!-- Left Action Pill Button matching Image 2 (Title card removed per user request) -->
+        <div class="announcement-bottom-actions">
+         <a class="announcement-cta-btn" href="https://www.fldm.usmba.ac.ma/news/tryk-alhsol-aal-maalomat-alolog-llbryd-alkadymy-lltlb-algdd" target="_blank">
+          <i class="bi bi-arrow-up-left">
+          </i>
+          <span>
+           للمزيد من التفاصيل
+          </span>
+         </a>
+        </div>
+       </div>
+      </div>
+      <div class="carousel-item">
+       <div class="announcement-slide-wrapper">
+        <a class="announcement-slide-link" href="https://www.instagram.com/rue_ryuzaki_10?bqrl=Z3c0MWg1dWh5OHBv" target="_blank" title="espace etudiant">
+         <img alt="espace etudiant" class="announcement-image" src="https://i.postimg.cc/YqYK4Bm0/file-0000000077088210a55e138a7fb7a0d9.png"/>
+        </a>
+        <!-- Left Action Pill Button matching Image 2 (Title card removed per user request) -->
+        <div class="announcement-bottom-actions">
+         <a class="announcement-cta-btn" href="https://www.instagram.com/rue_ryuzaki_10?bqrl=Z3c0MWg1dWh5OHBv" target="_blank">
+          <i class="bi bi-arrow-up-left">
+          </i>
+          <span>
+           My instagram :
+          </span>
+         </a>
+        </div>
+       </div>
+      </div>
+      <div class="carousel-item">
+       <div class="announcement-slide-wrapper">
+        <img alt="Annonce-Bourses2" class="announcement-image" src="https://i.postimg.cc/90bXTdL7/IMG-1db34737-24fc-4cd5-826c-08e55a8da7f2.jpg"/>
+       </div>
+      </div>
+      <div class="carousel-item">
+       <div class="announcement-slide-wrapper">
+        <a class="announcement-slide-link" href="https://www.instagram.com/fcbarcelona?fqnt=MTVuNGZ5NnoxNWtxcA==" target="_blank" title="Annonce-Bourses">
+         <img alt="Annonce-Bourses" class="announcement-image" src="https://i.postimg.cc/282d7Vv6/117aefc05786805902a5406a56a8f970.jpg"/>
+        </a>
+        <!-- Left Action Pill Button matching Image 2 (Title card removed per user request) -->
+        <div class="announcement-bottom-actions">
+         <a class="announcement-cta-btn" href="https://youtu.be/dQw4w9WgXcQ?si=wcx5o7sfSOUlR2pW" target="_blank">
+          <i class="bi bi-arrow-up-left">
+          </i>
+          <span>
+           رابط المنصة
+          </span>
+         </a>
+        </div>
+       </div>
+      </div>
+      <div class="carousel-item">
+       <div class="announcement-slide-wrapper">
+        <a class="announcement-slide-link" href="https://www.instagram.com/rue_ryuzaki_10?bqrl=Z3c0MWg1dWh5OHBv" target="_blank" title="استكمال المعلومات لفائدة الطلبة الجدد – الماستر وإجازة التميز">
+         <img alt="استكمال المعلومات لفائدة الطلبة الجدد – الماستر وإجازة التميز" class="announcement-image" src="https://i.postimg.cc/W3Tty7LX/file-00000000236881f4bdeecbcfd33838eb.png"/>
+        </a>
+        <!-- Left Action Pill Button matching Image 2 (Title card removed per user request) -->
+        <div class="announcement-bottom-actions">
+         <a class="announcement-cta-btn" href="https://www.instagram.com/rue_ryuzaki_10?bqrl=Z3c0MWg1dWh5OHBv" target="_blank">
+          <i class="bi bi-arrow-up-left">
+          </i>
+          <span>
+           Again.....
+          </span>
+         </a>
+        </div>
+       </div>
+      </div>
+      <div class="carousel-item">
+       <div class="announcement-slide-wrapper">
+        <img alt="Lancement de la plateforme nationale du CNDE" class="announcement-image" src="https://i.postimg.cc/MGKpbp7p/0fe2a1119a6f21b5406426cc58c5586a.jpg"/>
+       </div>
+      </div>
+     </div>
+     <!-- Left Button (always points left '<', advances to next slide in Arabic) -->
+     <button aria-label="التالي" class="announcement-nav-btn nav-btn-left" data-bs-slide="next" data-bs-target="#announcementCarousel" title="التالي" type="button">
+      <i class="bi bi-chevron-left">
+      </i>
+     </button>
+     <!-- Right Button (always points right '>', returns to previous slide in Arabic) -->
+     <button aria-label="السابق" class="announcement-nav-btn nav-btn-right" data-bs-slide="prev" data-bs-target="#announcementCarousel" title="السابق" type="button">
+      <i class="bi bi-chevron-right">
+      </i>
+     </button>
+     <!-- Indicators matching Image 2 (Dots + Pill) -->
+     <div class="announcement-indicators">
+      <button aria-current="true" aria-label="Slide 1" class="active" data-bs-slide-to="0" data-bs-target="#announcementCarousel" type="button">
+      </button>
+      <button aria-current="false" aria-label="Slide 2" class="" data-bs-slide-to="1" data-bs-target="#announcementCarousel" type="button">
+      </button>
+      <button aria-current="false" aria-label="Slide 3" class="" data-bs-slide-to="2" data-bs-target="#announcementCarousel" type="button">
+      </button>
+      <button aria-current="false" aria-label="Slide 4" class="" data-bs-slide-to="3" data-bs-target="#announcementCarousel" type="button">
+      </button>
+      <button aria-current="false" aria-label="Slide 5" class="" data-bs-slide-to="4" data-bs-target="#announcementCarousel" type="button">
+      </button>
+      <button aria-current="false" aria-label="Slide 6" class="" data-bs-slide-to="5" data-bs-target="#announcementCarousel" type="button">
+      </button>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+<!-- Floating Button to Reopen Announcements Anytime -->
+<button class="announcement-float-trigger" data-bs-target="#announcementModal" data-bs-toggle="modal" title="الإعلانات" type="button">
+ <i class="bi bi-megaphone-fill">
+ </i>
+ <span>
+  الإعلانات
+ </span>
+ <span class="announcement-float-badge">
+  6
+ </span>
+</button>
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+ <head>
+  <!-- Copyright by RACHID OUJIL, email: rachidoujil@gmail.com -->
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="Civ85vN1wtSvaqgwOGgj0eYsl8lEqGfflSs8gccJ" name="csrf-token"/>
+  <title>
+   Faculté Des Lettres Et Des Sciences Humaines Dhar El Mehraz
+ - Accueil
+  </title>
+  <!-- SEO Meta Tags -->
+  <meta content="مرحباً بكم في كلية الآداب والعلوم الإنسانية ظهر المهراز فاس. اكتشف تكويناتنا في الإجازة والماستر والدكتوراه في مجالات الآداب واللغات والتاريخ والجغرافيا والفلسفة." name="description"/>
+  <meta content="كلية الآداب, ظهر المهراز, فاس, جامعة سيدي محمد بن عبد الله, العلوم الإنسانية, التعليم العالي, المغرب, FLDM" name="keywords"/>
+  <meta content="FLDM" name="author"/>
+  <link href="https://www.fldm.usmba.ac.ma" rel="canonical"/>
+  <!-- Multilingual SEO -->
+  <link href="https://www.fldm.usmba.ac.ma?hl=ar" hreflang="ar" rel="alternate"/>
+  <link href="https://www.fldm.usmba.ac.ma?hl=fr" hreflang="fr" rel="alternate"/>
+  <!-- Open Graph / Facebook -->
+  <meta content="website" property="og:type"/>
+  <meta content="https://www.fldm.usmba.ac.ma" property="og:url"/>
+  <meta content="Faculté Des Lettres Et Des Sciences Humaines Dhar El Mehraz
+ - Accueil" property="og:title"/>
+  <meta content="مرحباً بكم في كلية الآداب والعلوم الإنسانية ظهر المهراز فاس. اكتشف تكويناتنا في الإجازة والماستر والدكتوراه في مجالات الآداب واللغات والتاريخ والجغرافيا والفلسفة." property="og:description"/>
+  <meta content="https://i.postimg.cc/L6nkvmVT/In-Shot-20261221-224231484.png" property="og:image"/>
+  <!-- Twitter -->
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="https://www.fldm.usmba.ac.ma" name="twitter:url"/>
+  <meta content="Faculté Des Lettres Et Des Sciences Humaines Dhar El Mehraz
+ - Accueil" name="twitter:title"/>
+  <meta content="مرحباً بكم في كلية الآداب والعلوم الإنسانية ظهر المهراز فاس. اكتشف تكويناتنا في الإجازة والماستر والدكتوراه في مجالات الآداب واللغات والتاريخ والجغرافيا والفلسفة." name="twitter:description"/>
+  <meta content="https://i.postimg.cc/L6nkvmVT/In-Shot-20261221-224231484.png" name="twitter:image"/>
+  <!-- Favicon -->
+  <link href="https://i.postimg.cc/L6nkvmVT/In-Shot-20261221-224231484.png" rel="icon" type="image/png"/>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&amp;family=Tajawal:wght@300;400;500;700;800&amp;family=Almarai:wght@300;400;700;800&amp;family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"/>
+  <!-- Custom CSS -->
+  <link href="https://www.fldm.usmba.ac.ma/css/app.css?v=1797604391" rel="stylesheet"/>
+  <link href="https://www.fldm.usmba.ac.ma/css/custom-mobile.css?v=1797604391" rel="stylesheet"/>
+ 
+  <style>
+   .theme-toggle {
+    width: 38px; height: 38px; display: inline-flex;
+    align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,.35); border-radius: 50%;
+    background: rgba(255,255,255,.10); color: #f5c542;
+    font-size: 1.05rem; cursor: pointer;
+    transition: transform .2s ease, background .2s ease, color .2s ease;
+   }
+   .theme-toggle:hover { transform: rotate(12deg) scale(1.06); }
+   .theme-toggle:focus-visible { outline: 3px solid #f5c542; outline-offset: 3px; }
+
+   html[data-theme="dark"] body { background: #0f172a !important; color: #e5e7eb !important; }
+   html[data-theme="dark"] body main,
+   html[data-theme="dark"] body main > .section,
+   html[data-theme="dark"] body .section,
+   html[data-theme="dark"] body footer { background-color: #0f172a !important; color: #e5e7eb !important; }
+   html[data-theme="dark"] body .news-card,
+   html[data-theme="dark"] body .service-card,
+   html[data-theme="dark"] body .program-card,
+   html[data-theme="dark"] body .dropdown-menu {
+    background-color: #1e293b !important; color: #e5e7eb !important;
+    border-color: rgba(255,255,255,.10) !important;
+   }
+   html[data-theme="dark"] body h1,
+   html[data-theme="dark"] body h2,
+   html[data-theme="dark"] body h3,
+   html[data-theme="dark"] body h4,
+   html[data-theme="dark"] body h5,
+   html[data-theme="dark"] body p,
+   html[data-theme="dark"] body .text-muted,
+   html[data-theme="dark"] body .news-title a,
+   html[data-theme="dark"] body .dropdown-item,
+   html[data-theme="dark"] body .service-title-small,
+   html[data-theme="dark"] body .program-description { color: #e5e7eb !important; }
+   html[data-theme="dark"] body .navbar-custom { background-color: #111827 !important; }
+   html[data-theme="dark"] body .theme-toggle { background: rgba(255,255,255,.12); color: #cbd5e1; }
+   @media (prefers-reduced-motion: no-preference) {
+    body, body main, body .section, body .news-card, body .service-card,
+    body .program-card, body .navbar-custom {
+     transition: background-color .25s ease, color .25s ease;
+    }
+   } 
+
+/* Fix navbar text color in dark mode */
+html[data-theme="dark"] body .navbar-custom .nav-link,
+html[data-theme="dark"] body .navbar-custom .nav-link:visited,
+html[data-theme="dark"] body .navbar-custom .navbar-brand {
+    color: #ffffff !important;
+}
+
+/* Keep active menu text white */
+html[data-theme="dark"] body .navbar-custom .nav-link.active {
+    color: #ffffff !important;
+}
+
+  </style>
+
+ </head>
+ <body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+   <div class="container">
+    <a class="navbar-brand" href="https://www.fldm.usmba.ac.ma">
+     <img alt="FLDM Logo" src="https://i.postimg.cc/L6nkvmVT/In-Shot-20261221-224231484.png"/>
+    </a>
+    <button aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+     <ul class="navbar-nav ms-auto align-items-center">
+      <li class="nav-item">
+       <a class="nav-link active" href="https://www.fldm.usmba.ac.ma">
+        الرئيسية
+       </a>
+      </li>
+      <li class="nav-item dropdown">
+       <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="dynamicDropdown1" role="button">
+        الكلية
+       </a>
+       <ul aria-labelledby="dynamicDropdown1" class="dropdown-menu">
+        <li>
+         <a class="dropdown-item" href="https://youtu.be/dQw4w9WgXcQ?si=wcx5o7sfSOUlR2pW">
+          كلمة العميد
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="https://youtu.be/dQw4w9WgXcQ?si=wcx5o7sfSOUlR2pW">
+          الهيكلة
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="https://youtu.be/48rz8udZBmQ?si=V1xCE6V-R4YEWTm7">
+          معلومات عن الكلية
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="https://youtu.be/48rz8udZBmQ?si=V1xCE6V-R4YEWTm7">
+          مجلس الكلية
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="https://youtu.be/48rz8udZBmQ?si=V1xCE6V-R4YEWTm7">
+          رزنامة السنة الجامعية
+         </a>
+        </li>
+       </ul>
+      </li>
+      <li class="nav-item dropdown">
+       <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="dynamicDropdown2" role="button">
+        التكوينات
+       </a>
+       <ul aria-labelledby="dynamicDropdown2" class="dropdown-menu">
+        <li>
+         <a class="dropdown-item" href="https://youtu.be/48rz8udZBmQ?si=V1xCE6V-R4YEWTm7">
+          الإجازة الأساسية
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="https://youtu.be/48rz8udZBmQ?si=V1xCE6V-R4YEWTm7">
+          إجازة التميز
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="https://youtu.be/48rz8udZBmQ?si=V1xCE6V-R4YEWTm7">
+          الماستر و ماستر التميز
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="https://youtu.be/48rz8udZBmQ?si=V1xCE6V-R4YEWTm7">
+          الدكتوراه
+         </a>
+        </li>
+       </ul>
+      </li>
+      <li class="nav-item dropdown">
+       <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="dynamicDropdown3" role="button">
+        فضاء الطالب
+       </a>
+       <ul aria-labelledby="dynamicDropdown3" class="dropdown-menu">
+        <li>
+         <a class="dropdown-item" href="https://youtu.be/-khHhU00d1Q?si=McHgRPMxbUv44sA6">
+          منصة الإجازة
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="https://youtu.be/EEvopkbc4FE?si=HSQ-UEEmSRM4zj3T">
+          منصة الماستر
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="https://youtu.be/EEvopkbc4FE?si=HSQ-UEEmSRM4zj3T">
+          منصة الدكتوراه
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="https://youtu.be/EEvopkbc4FE?si=HSQ-UEEmSRM4zj3T">
+          منصة Moodle
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="https://youtu.be/EEvopkbc4FE?si=HSQ-UEEmSRM4zj3T">
+          منصة  ELOGHA-SUP
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="https://youtu.be/EEvopkbc4FE?si=HSQ-UEEmSRM4zj3T">
+          رزنامة السنة الجامعية
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="https://youtu.be/EEvopkbc4FE?si=HSQ-UEEmSRM4zj3T">
+          استعمالات الزمن
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="https://youtu.be/EEvopkbc4FE?si=HSQ-UEEmSRM4zj3T">
+          Campus Connecté
+         </a>
+        </li>
+       </ul>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="https://www.instagram.com/reel/DWby3qEzmKE/?gwpx=NnhuZHo5N2VyNXgx">
+        فضاء الأستاذ و الإداري
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="https://youtube.com/shorts/0sppmGlPVSQ?feature=shared">
+        اتصل بنا
+       </a>
+      </li>
+      <!-- Search Trigger -->
+      <li class="nav-item ms-lg-3">
+       <a class="nav-link" href="#" id="searchTrigger">
+        <i class="bi bi-search">
+        </i>
+       </a>
+      </li>
+      <!-- Language Switcher -->
+      <li class="nav-item dropdown ms-lg-2">
+       <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="langDropdown" role="button">
+        <i class="bi bi-globe">
+        </i>
+        AR
+       </a>
+       <ul aria-labelledby="langDropdown" class="dropdown-menu dropdown-menu-end">
+        <li>
+         <form action="https://www.fldm.usmba.ac.ma/language/fr" method="POST">
+          <input autocomplete="off" name="_token" type="hidden" value="Civ85vN1wtSvaqgwOGgj0eYsl8lEqGfflSs8gccJ"/>
+          <button class="dropdown-item" type="submit">
+           Français
+          </button>
+         </form>
+        </li>
+        <li>
+         <form action="https://www.fldm.usmba.ac.ma/language/ar" method="POST">
+          <input autocomplete="off" name="_token" type="hidden" value="Civ85vN1wtSvaqgwOGgj0eYsl8lEqGfflSs8gccJ"/>
+          <button class="dropdown-item" type="submit">
+           العربية
+          </button>
+         </form>
+        </li>
+       </ul>
+      </li>
+      <!-- Added theme switch only -->
+      <li class="nav-item ms-lg-2">
+       <button id="themeToggle" class="theme-toggle" type="button"
+               aria-label="تفعيل الوضع الليلي" title="الوضع الليلي">
+        <i id="themeToggleIcon" class="bi bi-sun-fill" aria-hidden="true"></i>
+       </button>
+      </li>
+     </ul>
+    </div>
+   </div>
+  </nav>
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay">
+   <div class="container">
+    <div class="search-container">
+     <form action="https://www.fldm.usmba.ac.ma/search" class="d-flex align-items-center" method="GET">
+      <input autocomplete="off" class="form-control search-input" name="q" placeholder="بحث..." type="text"/>
+      <button class="btn btn-primary ms-2" type="submit">
+       <i class="bi bi-search">
+       </i>
+      </button>
+      <button class="btn btn-link text-white ms-2" id="closeSearch" type="button">
+       <i class="bi bi-x-lg">
+       </i>
+      </button>
+     </form>
+    </div>
+   </div>
+  </div>
+  <style>
+   .search-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .search-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            font-size: 2rem;
+            padding: 1rem;
+            width: 100%;
+            border-radius: 0;
+        }
+
+        .search-input:focus {
+            background: transparent;
+            color: white;
+            border-bottom-color: white;
+            box-shadow: none;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+  </style>
+  <script>
+   document.addEventListener('DOMContentLoaded', function () {
+            const searchTrigger = document.getElementById('searchTrigger');
+            const searchOverlay = document.getElementById('searchOverlay');
+            const closeSearch = document.getElementById('closeSearch');
+            const searchInput = searchOverlay.querySelector('input');
+
+            searchTrigger.addEventListener('click', function (e) {
+                e.preventDefault();
+                searchOverlay.classList.add('active');
+                setTimeout(() => searchInput.focus(), 100);
+            });
+
+            closeSearch.addEventListener('click', function () {
+                searchOverlay.classList.remove('active');
+            });
+
+            // Close on escape key
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && searchOverlay.classList.contains('active')) {
+                    searchOverlay.classList.remove('active');
+                }
+            });
+        });
+  </script>
+  <!-- Content -->
+  <main style="padding-top: 80px;">
+   <style>
+    .pattern-background {
+            background-size: contain;
+        }
+        @media (max-width: 768px) {
+            .pattern-background {
+                background-size: cover !important;
+            }
+        }
+
+        /* Hero Statistics - Premium Glassmorphism Style */
+        .hero-stats-container {
+            margin-top: 3.5rem;
+            display: inline-block;
+
+
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 12px;
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease forwards 0.8s;
+            opacity: 0;
+            transform: translateY(20px);
+            width: 100%;
+        }
+
+        .hero-stats-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 15px;
+        }
+
+        .hero-stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 15px;
+            border-radius: 100px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            min-width: 140px;
+            border: 1px solid transparent;
+            cursor: default;
+        }
+
+        .hero-stat-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 2px;
+            background: linear-gradient(135deg, #f1d27b 0%, #d4af37 50%, #b8860b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+
+        .hero-stat-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.85);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 991px) {
+            .hero-stat-item {
+                min-width: 130px;
+                padding: 10px 15px;
+            }
+            .hero-stat-number {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-stats-container {
+                border-radius: 15px;
+                padding: 10px;
+                margin-top: 1.5rem;
+                background: rgba(255, 255, 255, 0.08);
+
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+            }
+            .hero-stats-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+            }
+            .hero-stat-item {
+                min-width: unset;
+                padding: 8px 5px;
+                border-radius: 10px;
+                background: rgba(255, 255, 255, 0.05); /* Subtle card look */
+            }
+            .hero-stat-item:hover {
+                transform: none;
+            }
+            .hero-stat-number {
+                font-size: 1.2rem;
+            }
+            .hero-stat-label {
+                font-size: 0.55rem;
+                letter-spacing: 0.5px;
+            }
+            
+            /* Reduce spacing between hero elements on mobile */
+            .hero-title {
+                margin-bottom: 0.4rem !important;
+            }
+            .hero-subtitle {
+                margin-bottom: 0.75rem !important;
+            }
+            .hero-cta {
+                margin-top: 0.75rem !important;
+            }
+
+
+        }
+   </style>
+   <!-- Hero Section -->
+   <section class="hero-section home-hero">
+    <div class="hero-background">
+    </div>
+    <div class="hero-overlay">
+    </div>
+    <div class="hero-content">
+     <h1 class="hero-title">
+      كلية الآداب والعلوم الإنسانية
+     </h1>
+     <p class="hero-subtitle">
+      ظهر المهراز - فاس
+     </p>
+     <div class="hero-cta">
+      <button class="btn-primary-custom" onclick="window.location.href='https://www.instagram.com/reel/DhKMNu0RtrI/?fqnt=MTNzMGE3cTN0MDJ0bA=='">
+       تكويناتنا
+      </button>
+      <button class="btn-outline-custom" onclick="window.location.href='https://www.google.com/imgres?q=middle%20finger%20gorilla&imgurl=https%3A%2F%2Fcdn.displate.com%2Fartwork%2F1200x857%2F2020-12-05%2F9358dc2dce553115ef1668c61153b700_ec6590eaf10f8519b8d29be71ff563df.jpg&imgrefurl=https%3A%2F%2Fdisplate.com%2Fdisplate%2F4137079&docid=j19ngsqNQJdjxM&tbnid=W7cAiVe4POgxbM&vet=12ahUKEwjHyJeFtOKYAxXBRv4FHdW_HQUQnPAOegUIkwEQAA..i&w=1200&h=857&hcb=2&ved=2ahUKEwjHyJeFtOKYAxXBRv4FHdW_HQUQnPAOegUIkwEQAA'">
+       اتصل بنا
+      </button>
+     </div>
+     <!-- Hero Stats -->
+     <div class="hero-stats-container">
+      <div class="hero-stats-grid">
+       <div class="hero-stat-item">
+        <span class="hero-stat-number" data-target="16000">
+         0
+        </span>
+        <span class="hero-stat-label">
+         طالب
+        </span>
+       </div>
+       <div class="hero-stat-item">
+        <span class="hero-stat-number" data-target="204">
+         0
+        </span>
+        <span class="hero-stat-label">
+         أساتذة وموظفين
+        </span>
+       </div>
+       <div class="hero-stat-item">
+        <span class="hero-stat-number" data-target="11">
+         0
+        </span>
+        <span class="hero-stat-label">
+         شعبة
+        </span>
+       </div>
+       <div class="hero-stat-item">
+        <span class="hero-stat-number" data-target="51">
+         0
+        </span>
+        <span class="hero-stat-label">
+         سنة من التميز
+        </span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- Latest News Section -->
+   <section class="section" style="background: var(--light-gray);">
+    <div class="container">
+     <div class="section-title fade-in">
+      <h2>
+       مستجدات و أنشطة
+      </h2>
+      <p class="text-muted">
+       ابق على اطلاع بآخر المستجدات  و الأنشطة
+      </p>
+     </div>
+     <div class="row mt-5">
+      <div class="col-lg-4 col-md-6 mb-4 fade-in">
+       <div class="news-card h-100" onclick="if (!event.target.closest('a')) { window.location.href='https://www.instagram.com/reel/Df-ARmtMcHh/?knvt=MXJwb2p0dm8yNmQ2Mw=='}">
+        <div class="news-image-wrapper">
+         <a class="d-block w-100 h-100 position-relative text-decoration-none" href="https://www.instagram.com/reel/Df-ARmtMcHh/?knvt=MXJwb2p0dm8yNmQ2Mw=='">
+          <span class="badge news-badge" style="background: #3498db; z-index: 2;">
+           مستجدات
+          </span>
+          <div class="news-image" style="background-image: url('https://i.postimg.cc/sgTJDbyp/26a09c2654ba0745b2fdc40dbfe1512c.jpg');">
+          </div>
+          <div class="news-overlay">
+          </div>
+         </a>
+        </div>
+        <div class="news-content d-flex flex-column">
+         <div class="news-meta">
+          <i class="bi bi-clock-history">
+          </i>
+          <span>
+           تاريخ النشر: 17 ديسمبر, 2026
+          </span>
+         </div>
+         <h4 class="news-title">
+          <a href="https://www.instagram.com/reel/Df-ARmtMcHh/?knvt=MXJwb2p0dm8yNmQ2Mw=='">
+           PRIME ZARZOUR
+          </a>
+         </h4>
+         <p class="news-excerpt flex-grow-1">
+          
+         </p>
+         <a class="news-link mt-auto" href="https://www.instagram.com/zarzour.0?jplx=anl2djF3bnYxczk5">
+          تعرف على المزيد
+          <i class="bi bi-arrow-right">
+          </i>
+         </a>
+        </div>
+       </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-4 fade-in d-none d-md-block">
+       <div class="news-card h-100" onclick="if (!event.target.closest('a')) { window.location.href='https://www.instagram.com/reel/DhDy1huRnDc/?avpt=MXU2dWNiZGx6aTl1MA=='; }">
+        <div class="news-image-wrapper">
+         <a class="d-block w-100 h-100 position-relative text-decoration-none" href="https://www.instagram.com/reel/DhDy1huRnDc/?avpt=MXU2dWNiZGx6aTl1MA==">
+          <span class="badge news-badge" style="background: #3498db; z-index: 2;">
+           إعلان
+          </span>
+          <div class="news-image" style="background-image: url('https://i.postimg.cc/bdcqn6hH/FB-IMG-1797786032880.jpg');">
+          </div>
+          <div class="news-overlay">
+          </div>
+         </a>
+        </div>
+        <div class="news-content d-flex flex-column">
+         <div class="news-meta">
+          <i class="bi bi-clock-history">
+          </i>
+          <span>
+           تاريخ النشر: 16 ديسمبر, 2026
+          </span>
+         </div>
+         <h4 class="news-title">
+          <a href="https://www.instagram.com/reel/DhDy1huRnDc/?avpt=MXU2dWNiZGx6aTl1MA==">
+           OUSSAMA BOUALAM
+          </a>
+         </h4>
+         <p class="news-excerpt flex-grow-1">
+          
+         </p>
+         <a class="news-link mt-auto" href="https://www.instagram.com/osamaboualame?fqnt=MWoxMzU4OWJ6em9mZw==">
+          تعرف على المزيد
+          <i class="bi bi-arrow-right">
+          </i>
+         </a>
+        </div>
+       </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-4 fade-in d-none d-md-block">
+       <div class="news-card h-100" onclick="if (!event.target.closest('a')) { window.location.href='https://www.instagram.com/reel/DXV8dRaNQzI/?dmpr=eGM2d3JxeWlhbzVl'; }">
+        <div class="news-image-wrapper">
+         <a class="d-block w-100 h-100 position-relative text-decoration-none" href="https://www.instagram.com/reel/DXV8dRaNQzI/?dmpr=eGM2d3JxeWlhbzVl">
+          <span class="badge news-badge" style="background: var(--gold); z-index: 2;">
+           مباراة
+          </span>
+          <div class="news-image" style="background-image: url('https://i.postimg.cc/dQkFwK28/IMG-20261220-172521.jpg');">
+          </div>
+          <div class="news-overlay">
+          </div>
+         </a>
+        </div>
+        <div class="news-content d-flex flex-column">
+         <div class="news-meta">
+          <i class="bi bi-clock-history">
+          </i>
+          <span>
+           تاريخ النشر: 14 ديسمبر, 2026
+          </span>
+         </div>
+         <h4 class="news-title">
+          <a href="https://www.instagram.com/reel/DXV8dRaNQzI/?dmpr=eGM2d3JxeWlhbzVl">
+           MOUNIAM PLAYZA
+          </a>
+         </h4>
+         <p class="news-excerpt flex-grow-1">
+          
+         </p>
+         <a class="news-link mt-auto" href="https://www.instagram.com/blayza.offc_1?dmpr=MWZoaXZhd3VuaDIzbw==">
+          تعرف على المزيد
+          <i class="bi bi-arrow-right">
+          </i>
+         </a>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="text-center mt-4 fade-in">
+      <a class="btn-primary-custom" href="https://www.instagram.com/chouftv_official?cnvx=MXc1aTdmZmc3a3k0aA==">
+       عرض جميع المستجدات
+      </a>
+     </div>
+    </div>
+   </section>
+   <!-- Services Section -->
+   <section class="section">
+    <div class="container">
+     <div class="section-title fade-in">
+      <h2>
+       خدماتنا
+      </h2>
+      <p class="text-muted">
+       الوصول السريع إلى مختلف الفضاءات والمنصات
+      </p>
+     </div>
+     <div class="row mt-4">
+      <div class="col-lg-3 col-md-6 col-6 mb-4 fade-in">
+       <a class="service-card-link" href="https://ekhadamat-fldm.usmba.ac.ma/plateforme_fldm/" target='"_blank"'>
+        <div class="service-card small-card">
+         <div class="service-icon-small" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+          <i class="bi bi-person-circle">
+          </i>
+         </div>
+         <h4 class="service-title-small">
+          فضاء الطالب
+         </h4>
+         <div class="service-arrow-small">
+          <i class="bi bi-arrow-right">
+          </i>
+         </div>
+        </div>
+       </a>
+      </div>
+      <div class="col-lg-3 col-md-6 col-6 mb-4 fade-in">
+       <a class="service-card-link" href="/student/schedules">
+        <div class="service-card small-card">
+         <div class="service-icon-small" style="background: linear-gradient(135deg, #16a085 0%, #16a085 100%);">
+          <i class="bi bi-calendar-week">
+          </i>
+         </div>
+         <h4 class="service-title-small">
+          استعمالات الزمن
+         </h4>
+         <div class="service-arrow-small">
+          <i class="bi bi-arrow-right">
+          </i>
+         </div>
+        </div>
+       </a>
+      </div>
+      <div class="col-lg-3 col-md-6 col-6 mb-4 fade-in">
+       <a class="service-card-link" href="https://elearn-fldm.usmba.ac.ma/" target='"_blank"'>
+        <div class="service-card small-card">
+         <div class="service-icon-small" style="background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%);">
+          <i class="bi bi-laptop">
+          </i>
+         </div>
+         <h4 class="service-title-small">
+          منصة Moodle
+         </h4>
+         <div class="service-arrow-small">
+          <i class="bi bi-arrow-right">
+          </i>
+         </div>
+        </div>
+       </a>
+      </div>
+      <div class="col-lg-3 col-md-6 col-6 mb-4 fade-in">
+       <a class="service-card-link" href="https://elogha-sup.usmba.ac.ma/" target='"_blank"'>
+        <div class="service-card small-card">
+         <div class="service-icon-small" style="background: linear-gradient(135deg, #612f00 0%, #6a3e16 100%);">
+          <i class="bi bi-translate">
+          </i>
+         </div>
+         <h4 class="service-title-small">
+          منصة E-logha
+         </h4>
+         <div class="service-arrow-small">
+          <i class="bi bi-arrow-right">
+          </i>
+         </div>
+        </div>
+       </a>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- Programs Overview -->
+   <section class="section d-none d-md-block">
+    <div class="container">
+     <div class="section-title fade-in">
+      <h2>
+       التكوينات
+      </h2>
+      <p class="text-muted">
+       تكوينات متنوعة لجميع المستويات
+      </p>
+     </div>
+     <div class="row mt-5">
+      <div class="col-lg-3 col-md-6 mb-4 fade-in">
+       <div class="program-card">
+        <div class="program-icon">
+         <i class="bi bi-book">
+         </i>
+        </div>
+        <h4 class="program-title">
+         الإجازة الأساسية
+        </h4>
+        <p class="program-description">
+         تكوين أساسي في الكلية
+        </p>
+        <a class="program-link" href="https://www.fldm.usmba.ac.ma/formations">
+         تعرف على المزيد
+         <i class="bi bi-arrow-right">
+         </i>
+        </a>
+       </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 fade-in">
+       <div class="program-card">
+        <div class="program-icon">
+         <i class="bi bi-star">
+         </i>
+        </div>
+        <h4 class="program-title">
+         إجازة التميز
+        </h4>
+        <p class="program-description">
+         برامج انتقائية للطلاب المتميزين
+        </p>
+        <a class="program-link" href="https://www.fldm.usmba.ac.ma/formations">
+         تعرف على المزيد
+         <i class="bi bi-arrow-right">
+         </i>
+        </a>
+       </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 fade-in">
+       <div class="program-card">
+        <div class="program-icon">
+         <i class="bi bi-mortarboard">
+         </i>
+        </div>
+        <h4 class="program-title">
+         الماستر
+        </h4>
+        <p class="program-description">
+         التخصص وتعميق المعرفة
+        </p>
+        <a class="program-link" href="https://www.fldm.usmba.ac.ma/formations">
+         تعرف على المزيد
+         <i class="bi bi-arrow-right">
+         </i>
+        </a>
+       </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 fade-in">
+       <div class="program-card">
+        <div class="program-icon">
+         <i class="bi bi-award">
+         </i>
+        </div>
+        <h4 class="program-title">
+         الدكتوراه
+        </h4>
+        <p class="program-description">
+         البحث المتقدم والتكوين الدكتوراه
+        </p>
+        <a class="program-link" href="https://www.fldm.usmba.ac.ma/formations">
+         تعرف على المزيد
+         <i class="bi bi-arrow-right">
+         </i>
+        </a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- Call to Action -->
+   <section class="section" style="background: var(--gradient-primary); color: white; position: relative; overflow: hidden;">
+    <div class="pattern-background" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('https://www.fldm.usmba.ac.ma/images/pattern-bg.png'); background-position: center; opacity: 0.6; z-index: 1;">
+    </div>
+    <div class="container" style="position: relative; z-index: 1;">
+     <div class="row align-items-center">
+      <div class="col-lg-8 mb-4 mb-lg-0 fade-in">
+       <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem;">
+        هل تحتاج إلى معلومات؟
+       </h2>
+       <p style="font-size: 1.2rem; opacity: 0.95;">
+        فريقنا تحت تصرفكم للإجابة على جميع أسئلتكم
+       </p>
+      </div>
+      <div class="col-lg-4 text-lg-end fade-in">
+       <button class="btn-primary-custom" onclick="window.location.href='https://www.instagram.com/reel/DfsFEBGNxy8/?evlk=bXIzc3hhc3cyeTlr'" style="background: white; color: var(--primary-color);">
+        <i class="bi bi-envelope me-2">
+        </i>
+        اتصل بنا
+       </button>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <!-- Footer -->
+  <footer class="footer">
+   <div class="container">
+    <div class="row d-none d-md-flex">
+     <div class="col-lg-4 mb-4 mb-lg-0">
+      <h4 class="footer-title">
+       FLDM
+      </h4>
+      <p class="text-white-50">
+       كلية الآداب والعلوم الإنسانية ظهر المهراز - فاس.
+      </p>
+      <div class="social-icons mt-4">
+       <a class="social-icon" href="https://www.instagram.com/leomessi?lqvp=MWMxNDUwbGN4dGIy" target="_blank">
+        <i class="bi bi-Messi">
+        </i>
+       </a>
+       <a class="social-icon" href="https://www.instagram.com/cristiano?bqrl=MWJ3dmVoNXAwYmR3" target="_blank">
+        <i class="bi bi-Ronaldo">
+        </i>
+       </a>
+       <a class="social-icon" href="https://www.instagram.com/neymarjr?bqrl=MW95MDlvaW1vdjRmMA==" target="_blank">
+        <i class="bi bi-Neymar">
+        </i>
+       </a>
+      </div>
+     </div>
+     <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+      <h4 class="footer-title">
+       روابط سريعة
+      </h4>
+      <ul class="list-unstyled footer-links">
+       <li>
+        <a href="https://www.fldm.usmba.ac.ma">
+         الرئيسية
+        </a>
+       </li>
+       <li>
+        <a href="https://www.instagram.com/beinsports?hvrq=YXIyNHNoaXU0ZTNs">
+         عن الكلية
+        </a>
+       </li>
+       <li>
+        <a href="https://www.instagram.com/beinsports?hvrq=YXIyNHNoaXU0ZTNs">
+         التكوينات
+        </a>
+       </li>
+       <li>
+        <a href="#" onclick="event.preventDefault(); document.getElementById('footer-news-form').submit();">
+         المستجدات
+        </a>
+        <form action="https://www.fldm.usmba.ac.ma/news" id="footer-news-form" method="POST" style="display:none;">
+         <input autocomplete="off" name="_token" type="hidden" value="Civ85vN1wtSvaqgwOGgj0eYsl8lEqGfflSs8gccJ"/>
+        </form>
+       </li>
+       <li>
+        <a href="https://www.fldm.usmba.ac.ma/privacy-policy">
+         سياسة الخصوصية
+        </a>
+       </li>
+       <li>
+        <a href="https://www.fldm.usmba.ac.ma/terms-of-service">
+         شروط الاستخدام
+        </a>
+       </li>
+      </ul>
+     </div>
+     <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+      <h4 class="footer-title">
+       فضاء الطالب
+      </h4>
+      <ul class="list-unstyled footer-links">
+       <li>
+        <a href="https://www.instagram.com/championsleague?hvrq=MWhsM3hlbGt3aXZwYQ==" target="_blank">
+         منصة الإجازة
+        </a>
+       </li>
+       <li>
+        <a href="https://www.instagram.com/championsleague?hvrq=MWhsM3hlbGt3aXZwYQ==" target="_blank">
+         منصة الماستر
+        </a>
+       </li>
+       <li>
+        <a href="https://www.instagram.com/championsleague?hvrq=MWhsM3hlbGt3aXZwYQ==">
+         منصة الدكتوراه
+        </a>
+       </li>
+       <li>
+        <a href="https://www.instagram.com/championsleague?hvrq=MWhsM3hlbGt3aXZwYQ==" target="_blank">
+         منصة Moodle
+        </a>
+       </li>
+       <li>
+        <a href="https://www.instagram.com/championsleague?hvrq=MWhsM3hlbGt3aXZwYQ==">
+         استعمالات الزمن
+        </a>
+       </li>
+       <li>
+        <a href="https://www.instagram.com/championsleague?hvrq=MWhsM3hlbGt3aXZwYQ==">
+         رزنامة السنة الجامعية
+        </a>
+       </li>
+      </ul>
+     </div>
+     <div class="col-lg-3 col-md-6">
+      <h4 class="footer-title">
+       اتصل بنا
+      </h4>
+      <ul class="list-unstyled footer-contact">
+       <li>
+        <i class="bi bi-geo-alt me-2">
+        </i>
+        <span>
+         Nah , that's my college now Hhhh 
+        </span>
+       </li>
+       <li>
+        <i class="bi bi-telephone me-2">
+        </i>
+        <span dir="ltr">
+         +212 66666666666666666666666
+        </span>
+       </li>
+       <li>
+        <i class="bi bi-telephone me-2">
+        </i>
+        <span dir="ltr">
+         +212 66666666666666666666666
+        </span>
+       </li>
+       <li>
+        <i class="bi bi-envelope me-2">
+        </i>
+        <span dir="ltr">
+         
+        </span>
+       </li>
+      </ul>
+     </div>
+    </div>
+    <div class="footer-bottom text-center mt-5 pt-4 border-top border-secondary">
+     <p class="mb-0 text-white-50">
+      © 2027 Ryuzaki_13 . ههههههههههههههههه جميع الحقوق غير محفوظة.
+     </p>
+    </div>
+   </div>
+  </footer>
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-banner" id="cookie-banner" style="display: none;">
+   <div class="container">
+    <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+     <p class="mb-0 text-white">
+      نحن نستخدم ملفات تعريف الارتباط لتحسين تجربتك. من خلال الاستمرار، فإنك توافق على
+      <a class="text-white text-decoration-underline" href="https://www.fldm.usmba.ac.ma/privacy-policy">
+       سياسة الخصوصية
+      </a>
+      و
+      <a class="text-white text-decoration-underline" href="https://www.fldm.usmba.ac.ma/terms-of-service">
+       شروط الاستخدام
+      </a>
+      الخاصة بنا.
+     </p>
+     <div class="d-flex gap-2">
+      <button class="btn btn-outline-light btn-sm" id="cookie-refuse">
+       رفض
+      </button>
+      <button class="btn btn-light btn-sm text-primary fw-bold" id="cookie-accept">
+       قبول
+      </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <style>
+   .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            z-index: 9999;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+            }
+
+            to {
+                transform: translateY(0);
+            }
+        }
+  </style>
+  <script>
+   document.addEventListener('DOMContentLoaded', function () {
+            const cookieBanner = document.getElementById('cookie-banner');
+            const acceptBtn = document.getElementById('cookie-accept');
+            const refuseBtn = document.getElementById('cookie-refuse');
+
+            // Check if user has already made a choice
+            if (!localStorage.getItem('cookie_consent')) {
+                // Show banner after a short delay
+                setTimeout(() => {
+                    cookieBanner.style.display = 'block';
+                }, 1000);
+            }
+
+            acceptBtn.addEventListener('click', function () {
+                localStorage.setItem('cookie_consent', 'accepted');
+                cookieBanner.style.display = 'none';
+            });
+
+            refuseBtn.addEventListener('click', function () {
+                localStorage.setItem('cookie_consent', 'refused');
+                cookieBanner.style.display = 'none';
+            });
+        });
+
+        // Enhance Content Tables (Academic Results, News, Pages)
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.content-body table').forEach(function (table) {
+                table.classList.add('table-modern');
+
+                // Wrap in responsive container if needed
+                if (!table.parentElement.classList.contains('table-responsive-wrapper') &&
+                    !table.parentElement.classList.contains('table-responsive')) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'table-responsive-wrapper';
+                    table.parentNode.insertBefore(wrapper, table);
+                    wrapper.appendChild(table);
+                }
+
+                // Enhance table cells and action buttons
+                table.querySelectorAll('td').forEach(function (td) {
+                    const links = td.querySelectorAll('a');
+                    links.forEach(function (a) {
+                        const text = a.textContent.trim();
+                        // Hide empty or ghost links
+                        if (!text && !a.querySelector('img, svg, i')) {
+                            a.style.display = 'none';
+                            return;
+                        }
+
+                        const lower = text.toLowerCase();
+                        let iconClass = 'bi-file-earmark-pdf';
+
+                        if (lower.includes('résultat') || lower.includes('النتيجة') || lower.includes('definitif') || lower.includes('définitif')) {
+                            a.classList.add('btn-table-result');
+                            iconClass = 'bi-check-circle-fill';
+                        } else if (lower.includes('2ème') || lower.includes('2eme') || lower.includes('deuxième') || lower.includes('الثانية')) {
+                            a.classList.add('btn-table-second-list');
+                            iconClass = 'bi-clock-history';
+                        } else if (lower.includes('convoqué') || lower.includes('المدعوين') || lower.includes('oral') || lower.includes('شفوي') || lower.includes('écrit') || lower.includes('كتابي')) {
+                            a.classList.add('btn-table-convocation');
+                            iconClass = 'bi-person-check-fill';
+                        } else if (a.getAttribute('href') && a.getAttribute('href').includes('.pdf')) {
+                            a.classList.add('btn-table-download');
+                            iconClass = 'bi-file-earmark-pdf-fill';
+                        }
+
+                        // Add icon if not already present
+                        if (!a.querySelector('i, svg')) {
+                            const icon = document.createElement('i');
+                            icon.className = 'bi ' + iconClass;
+                            a.prepend(icon);
+                        }
+                    });
+
+                    // Handle unlinked action cells (e.g. pending announcements)
+                    if (links.length === 0) {
+                        const text = td.textContent.trim();
+                        const lower = text.toLowerCase();
+                        if (lower && (lower.includes('convoqué') || lower.includes('oral') || lower.includes('écrit') || lower.includes('résultat') || lower.includes('المدعوين') || lower.includes('النتيجة'))) {
+                            td.innerHTML = '<span class="badge-table-pending"><i class="bi bi-hourglass-split"></i> ' + text + '</span>';
+                        }
+                    }
+                });
+            });
+        });
+  </script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- Animations Script -->
+  <script src="https://www.fldm.usmba.ac.ma/js/animations.js">
+  </script>
+  <script>
+   document.addEventListener('DOMContentLoaded', function() {
+        const statsSection = document.querySelector('.hero-stats-container');const statNumbers = document.querySelectorAll('.hero-stat-number');
+        let animated = false;
+
+        const animateValue = (obj, start, end, duration) => {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !animated) {
+                    setTimeout(() => {
+                        statNumbers.forEach(stat => {
+                            const target = parseInt(stat.getAttribute('data-target'));
+                            animateValue(stat, 0, target, 2000);
+                        });
+                    }, 1000); // Wait for hero animations
+                    animated = true;
+                }
+            });
+        }, { threshold: 0.1 });        if (statsSection) {
+            observer.observe(statsSection);
+        }
+    });
+  </script>
+  <script>
+   document.addEventListener('DOMContentLoaded', function() {
+        const modalElement = document.getElementById('announcementModal');
+        if (!modalElement) return;
+
+        const announcementModal = new bootstrap.Modal(modalElement);
+        const announcementsHash = '56_55_54_53_50_49';
+        const dismissedKey = 'announcements_dismissed_' + announcementsHash;
+
+        // Auto-show modal once per session
+        if (!sessionStorage.getItem(dismissedKey)) {
+            setTimeout(function() {
+                announcementModal.show();
+            }, 600);
+        }
+
+        modalElement.addEventListener('hidden.bs.modal', function() {
+            sessionStorage.setItem(dismissedKey, 'true');});
+
+        // Update slide counter & Pause/Play toggle (Image 2)
+        const carouselEl = document.getElementById('announcementCarousel');
+        const counter = document.getElementById('announcementCurrentSlide');
+        const pauseBtn = document.getElementById('announcementPausePlayBtn');
+        const pauseIcon = document.getElementById('announcementPauseIcon');
+        let isPaused = false;
+
+        if (carouselEl && counter) {
+            carouselEl.addEventListener('slide.bs.carousel', function(e) {
+                counter.textContent = e.to + 1;
+            });
+        }
+
+        if (pauseBtn && carouselEl) {
+            pauseBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const carousel = bootstrap.Carousel.getOrCreateInstance(carouselEl);
+                if (isPaused) {
+                    carousel.cycle();
+                    isPaused = false;
+                    if (pauseIcon) pauseIcon.className = 'bi bi-pause-fill';
+                } else {
+                    carousel.pause();
+                    isPaused = true;
+                    if (pauseIcon) pauseIcon.className = 'bi bi-play-fill';
+                }
+            });
+        }
+    });
+  </script>
+ 
+  <script>
+   (function () {
+    const root = document.documentElement;
+    const button = document.getElementById('themeToggle');
+    const icon = document.getElementById('themeToggleIcon');
+    if (!button || !icon) return;
+
+    function applyTheme(theme) {
+     const dark = theme === 'dark';
+     root.setAttribute('data-theme', dark ? 'dark' : 'light');
+     icon.className = dark ? 'bi bi-moon-fill' : 'bi bi-sun-fill';
+     button.setAttribute('aria-label', dark ? 'تفعيل الوضع النهاري' : 'تفعيل الوضع الليلي');
+     button.setAttribute('title', dark ? 'الوضع النهاري' : 'الوضع الليلي');
+    }
+
+    let saved = 'light';
+    try { saved = localStorage.getItem('fldm-theme') || 'light'; } catch (e) {}
+    applyTheme(saved);
+    button.addEventListener('click', function () {
+     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+     applyTheme(next);
+     try { localStorage.setItem('fldm-theme', next); } catch (e) {}
+    });
+   })();
+  </script>
+
+ </body>
+</html>
